@@ -3,10 +3,12 @@
    - 평소에는 네트워크 우선(Network-First): 온라인일 때 항상 최신 data.js 를 받아 캐시를 갱신합니다.
    - 오프라인·비행기모드에서는 캐시에 든 마지막 버전을 바로 돌려줍니다.
    - 새 버전을 배포할 때 CACHE_NAME 만 올리면 이전 캐시는 지워집니다.
+   - 정리 대상은 이 워커의 캐시(travel-log-)뿐입니다. 운동 로그(/workout/)의
+     workout-log- 캐시는 이 워커가 갱신될 때 절대 지우지 않습니다.
    - ?v=16 처럼 query string 이 붙은 요청도 ignoreSearch 로 같은 파일에 매칭합니다.
    - 체크리스트·메모·예약코드(#codes=)는 브라우저 localStorage 에 있으므로 오프라인에서도 그대로 동작합니다. */
 
-const CACHE_NAME = 'travel-log-v1-2026-11-26b';
+const CACHE_NAME = 'travel-log-v1-2026-11-27a';
 const OFFLINE_URL = './index.html';
 
 const PRECACHE_URLS = [
@@ -49,7 +51,10 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)));
+    // 이 워커의 옛 캐시(travel-log-)만 정리합니다. 운동 로그의 workout-log- 캐시는 그대로 둡니다.
+    await Promise.all(keys
+      .filter((k) => k.startsWith('travel-log-') && k !== CACHE_NAME)
+      .map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
 });
