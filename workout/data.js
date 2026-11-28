@@ -15,17 +15,21 @@ var WORKOUT_DATA = {
   "races": [
     {
       "key": "budapest",
-      "short": "부다페스트 3K",
-      "name": "세계마스터즈 오픈워터 3K",
-      "date": "2027-06-29",
-      "endDate": "2027-06-30",
+      "short": "World Aquatics Masters Budapest 2027",
+      "name": "World Aquatics Masters Championships - Budapest 2027",
+      "date": "2027-06-26",
+      "endDate": "2027-07-17",
       "place": "헝가리 부다페스트",
       "tone": "teal",
       "prep": true,
       "detail": [
         [
           "일시",
-          "2027.06.29~30 · 헝가리 부다페스트"
+          "2027.06.26~07.17 · 헝가리 부다페스트"
+        ],
+        [
+          "출전",
+          "오픈워터 3K · <b>2027.06.29~30</b> (대회 기간 중)"
         ],
         [
           "부문",
