@@ -348,7 +348,7 @@ label input,label select,label textarea{margin-top:.2rem;font-weight:600;color:v
 .segline .segpct{color:#93A09A;font-size:.7rem;font-weight:700}
 .bodycard .tablewrap{margin-top:.6rem;border-radius:12px}
 .inbtbl{min-width:0;font-size:.8rem}
-.inbtbl th,.inbtbl td{padding:.45rem .5rem}
+.inbtbl th,.inbtbl td{padding:.36rem .5rem}
 .inbtbl td b{display:inline-block;font-size:.62rem;font-weight:800;color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:0 .3rem;margin-left:.15rem;vertical-align:.05rem}
 .bodycard .coach{margin-top:.6rem}
 

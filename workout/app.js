@@ -251,16 +251,19 @@
       "</div>" +
       "<p class=\"tn\">" + typeBreakdown(t, { showMulti: true }) + "</p>";
   }
-  /* 몸 구성(인바디) — 결과지에서 읽은 값만. 최신 측정이 언제인지도 같이 보여 줍니다. */
+  /* 몸 구성(인바디) — 결과지·앱 캡처에서 읽은 값만. 최신 측정과 연중 추이를 함께 보여 줍니다. */
   function renderInbody() {
     var el = document.getElementById("inbodyCard");
     if (!el) return;
     var b = D.inbody;
     if (!b || !b.now) { el.innerHTML = "<p class=\"empty\">아직 인바디 기록이 없습니다.</p>"; return; }
-    var n = b.now, p = b.prev || null;
-    var ages = Math.max(0, (todayKST().getFullYear() - parseDate(n.date).getFullYear()) * 12 +
-      (todayKST().getMonth() - parseDate(n.date).getMonth()));
+    var n = b.now, pv = b.prev || null, dt = b.detail || null, hist = b.history || [];
+    var t0 = todayKST(), d0 = parseDate(n.date);
+    var days = Math.round((t0 - d0) / 86400000);
+    var months = Math.max(0, (t0.getFullYear() - d0.getFullYear()) * 12 + (t0.getMonth() - d0.getMonth()));
+    var ago = days < 60 ? "약 " + Math.max(1, Math.round(days / 7)) + "주 전" : "약 " + months + "개월 전";
     function ymd(s) { var q = s.split("-"); return q[0] + "." + q[1] + "." + q[2]; }
+    function n1(v) { return Number(v).toFixed(1); }
     function diff(cur, old, unit, digits) {
       if (old == null) return "";
       var v = cur - old;
@@ -268,39 +271,56 @@
       var t = (digits ? v.toFixed(digits) : Math.round(v)) + (unit || "");
       return "<small>" + (v > 0 ? "+" : "") + t + "</small>";
     }
-    var seg = function (arr) {
-      return arr.map(function (s) { return s.part + " <b>" + s.kg + "</b>"; }).join(" · ");
-    };
-    var segPct = function (arr) {
+    function cell(k, v, unit, sub) {
+      return "<div class=\"tcell\"><div class=\"k\">" + k + "</div><div class=\"v\">" + v +
+        (unit ? "<small>" + unit + "</small>" : "") + "</div>" + (sub || "") + "</div>";
+    }
+    function seg(arr, d) {
+      return arr.map(function (s) { return s.part + " <b>" + (d ? n1(s.kg) : s.kg) + "</b>"; }).join(" · ");
+    }
+    function segPct(arr) {
       return arr.map(function (s) { return s.pct + "%"; }).join(" · ");
-    };
-
+    }
+    var yr = n.date.slice(0, 4);
+    var thisYear = hist.filter(function (h) { return h.date.slice(0, 4) === yr; });
+    function vals(k) {
+      return thisYear.map(function (h) { return h[k]; }).filter(function (v) { return v != null; });
+    }
+    function range(k) {
+      var a = vals(k);
+      if (!a.length) return "—";
+      return n1(Math.min.apply(null, a)) + "~" + n1(Math.max.apply(null, a));
+    }
     el.innerHTML =
       "<div class=\"pr-head\"><h3>🧬 몸 구성</h3><span class=\"badge teal\">" + esc(ymd(n.date)) + " 측정</span></div>" +
       "<div class=\"tgrid\">" +
-        "<div class=\"tcell\"><div class=\"k\">체중</div><div class=\"v\">" + n.weight + "<small>kg</small></div>" + diff(n.weight, p ? p.weight : null, " kg", 1) + "</div>" +
-        "<div class=\"tcell\"><div class=\"k\">골격근량</div><div class=\"v\">" + n.smm + "<small>kg</small></div>" + diff(n.smm, p ? p.smm : null, " kg", 1) + "</div>" +
-        "<div class=\"tcell\"><div class=\"k\">체지방률</div><div class=\"v\">" + n.pbf + "<small>%</small></div>" + diff(n.pbf, p ? p.pbf : null, " %p", 1) + "</div>" +
+        cell("체중", n1(n.weight), "kg", diff(n.weight, pv ? pv.weight : null, " kg", 1)) +
+        cell("골격근량", n1(n.smm), "kg", diff(n.smm, pv ? pv.smm : null, " kg", 1)) +
+        cell("체지방률", n1(n.pbf), "%", diff(n.pbf, pv ? pv.pbf : null, " %p", 1)) +
       "</div>" +
       "<div class=\"tgrid\">" +
-        tcell("인바디 점수", n.score + "<small>/100</small>", "") +
-        tcell("내장지방 레벨", n.visceral, "") +
-        tcell("기초대사량", int(n.bmr), "kcal") +
+        cell("체지방량", n1(n.fat), "kg", diff(n.fat, pv ? pv.fat : null, " kg", 1)) +
+        cell("내장지방 레벨", n.visceral, "", "") +
+        cell("BMI", n1(n.bmi), "", diff(n.bmi, pv ? pv.bmi : null, "", 1)) +
       "</div>" +
-      "<p class=\"segline\"><b>목표</b> 적정체중 " + n.targetWeight + " kg · 지방조절 " + (n.fatControl > 0 ? "+" : "") + n.fatControl +
-        " kg · 근육조절 " + n.muscleControl.toFixed(1) + " kg · 체지방 " + n.fat + " kg</p>" +
-      "<p class=\"segline\"><b>부위 근육</b> " + seg(b.muscle) + " kg <span class=\"segpct\">(표준 " + segPct(b.muscle) + ")</span></p>" +
-      "<p class=\"segline\"><b>부위 지방</b> " + seg(b.fatseg) + " kg <span class=\"segpct\">(표준 " + segPct(b.fatseg) + ")</span></p>" +
-      "<p class=\"segline\"><b>수분</b> 세포내 " + n.icf + " L · 세포외 " + n.ecf + " L · 세포외수분비 " + n.ecw + " (정상 0.32~0.40) · SMI " + n.smi + " kg/㎡</p>" +
+      "<p class=\"segline\"><b>" + yr + "년 " + thisYear.length + "회 측정</b> 체중 " + range("weight") + " kg · 골격근량 " +
+        range("smm") + " kg · 체지방률 " + range("pbf") + " %</p>" +
       "<div class=\"tablewrap\"><table class=\"tbl inbtbl\"><thead><tr><th>측정일</th><th>체중</th><th>골격근량</th><th>체지방률</th></tr></thead><tbody>" +
-        b.history.slice().reverse().map(function (h) {
-          return "<tr><td>" + esc(ymd(h.date)) + (h.date === n.date ? " <b>최근</b>" : "") + "</td><td class=\"num\">" + h.weight +
-            " kg</td><td class=\"num\">" + h.smm + " kg</td><td class=\"num\">" + h.pbf + " %</td></tr>";
+        hist.slice().reverse().map(function (h) {
+          return "<tr><td>" + esc(ymd(h.date)) + (h.date === n.date ? " <b>최근</b>" : "") + "</td><td class=\"num\">" + n1(h.weight) +
+            " kg</td><td class=\"num\">" + n1(h.smm) + " kg</td><td class=\"num\">" + n1(h.pbf) + " %</td></tr>";
         }).join("") +
       "</tbody></table></div>" +
+      (dt ?
+      "<p class=\"segline\"><b>상세 결과지 " + esc(ymd(dt.date)) + "</b> 인바디 점수 " + dt.score + "/100 · 기초대사량 " + int(dt.bmr) +
+        " kcal · 적정체중 " + n1(dt.targetWeight) + " kg · 지방조절 " + dt.fatControl + " kg · 근육조절 " + dt.muscleControl.toFixed(1) + " kg</p>" +
+      "<p class=\"segline\"><b>부위 근육</b> " + seg(b.muscle) + " kg <span class=\"segpct\">(표준 " + segPct(b.muscle) + ")</span></p>" +
+      "<p class=\"segline\"><b>부위 지방</b> " + seg(b.fatseg, 1) + " kg <span class=\"segpct\">(표준 " + segPct(b.fatseg) + ")</span></p>" +
+      "<p class=\"segline\"><b>수분</b> 세포내 " + n1(dt.icf) + " L · 세포외 " + n1(dt.ecf) + " L · 세포외수분비 " + dt.ecw +
+        " (정상 0.32~0.40) · SMI " + dt.smi + " kg/㎡ · 복부지방률 " + dt.abdominal + "</p>" : "") +
       "<div class=\"coach\"><div class=\"ch\">🧑‍🏫 코치가 전하는 말</div><p>" + esc(b.coach) + "</p></div>" +
-      "<p class=\"source\">인바디 결과지 2장(" + esc(ymd(p ? p.date : n.date)) + " · " + esc(ymd(n.date)) + ")에서 읽은 값 그대로입니다. " +
-        "최근 측정은 <b>" + ages + "개월 전</b>이고, 그 뒤 새 측정은 아직 없습니다. 측정이 올라오면 이 카드에 바로 반영합니다. " +
+      "<p class=\"source\">" + esc(b.source) + "에서 읽은 값 그대로입니다. 최근 측정은 <b>" + ago + "</b>이고 그 뒤 새 측정은 아직 없습니다. " +
+        "측정이 올라오면 이 카드에 바로 반영합니다. 부위별·점수·기초대사량은 최근 상세 결과지(" + esc(ymd(dt ? dt.date : n.date)) + ") 값입니다. " +
         "결과지의 회원번호·개인정보는 넣지 않았습니다.</p>";
   }
   function lastRecordDay(prefix) {
