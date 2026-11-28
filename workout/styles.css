@@ -337,6 +337,21 @@ label input,label select,label textarea{margin-top:.2rem;font-weight:600;color:v
 .card .tool, .addcard .tool{background:#F0F4F2;border-color:#DDE5E1;color:var(--deep)}
 .del{border:0;background:transparent;color:#A8B2AD;font-size:.74rem;font-weight:800;cursor:pointer;padding:.2rem 0 0;text-decoration:underline}
 
+/* ---------- 몸 구성(인바디) ---------- */
+.bodycard{padding:.85rem .9rem .8rem}
+.bodycard .pr-head{margin-bottom:.55rem}
+.bodycard .tgrid{margin-top:0}
+.bodycard .tgrid + .tgrid{margin-top:.4rem}
+.tcell > small{display:block;font-size:.66rem;font-weight:800;color:#8A9691;margin-top:.1rem;letter-spacing:-.01em}
+.segline{font-size:.78rem;color:var(--muted);line-height:1.6;margin:.45rem 0 0}
+.segline b{color:var(--deep);font-weight:800}
+.segline .segpct{color:#93A09A;font-size:.7rem;font-weight:700}
+.bodycard .tablewrap{margin-top:.6rem;border-radius:12px}
+.inbtbl{min-width:0;font-size:.8rem}
+.inbtbl th,.inbtbl td{padding:.45rem .5rem}
+.inbtbl td b{display:inline-block;font-size:.62rem;font-weight:800;color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:0 .3rem;margin-left:.15rem;vertical-align:.05rem}
+.bodycard .coach{margin-top:.6rem}
+
 /* ---------- 토스트 ---------- */
 .toast{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,1.5rem);background:rgba(15,53,46,.96);color:#fff;padding:.55rem .9rem;border-radius:999px;font-size:.82rem;font-weight:700;opacity:0;pointer-events:none;transition:.22s;z-index:96;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}

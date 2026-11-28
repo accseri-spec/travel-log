@@ -251,6 +251,58 @@
       "</div>" +
       "<p class=\"tn\">" + typeBreakdown(t, { showMulti: true }) + "</p>";
   }
+  /* 몸 구성(인바디) — 결과지에서 읽은 값만. 최신 측정이 언제인지도 같이 보여 줍니다. */
+  function renderInbody() {
+    var el = document.getElementById("inbodyCard");
+    if (!el) return;
+    var b = D.inbody;
+    if (!b || !b.now) { el.innerHTML = "<p class=\"empty\">아직 인바디 기록이 없습니다.</p>"; return; }
+    var n = b.now, p = b.prev || null;
+    var ages = Math.max(0, (todayKST().getFullYear() - parseDate(n.date).getFullYear()) * 12 +
+      (todayKST().getMonth() - parseDate(n.date).getMonth()));
+    function ymd(s) { var q = s.split("-"); return q[0] + "." + q[1] + "." + q[2]; }
+    function diff(cur, old, unit, digits) {
+      if (old == null) return "";
+      var v = cur - old;
+      if (Math.abs(v) < 0.05) return "<small>변화 없음</small>";
+      var t = (digits ? v.toFixed(digits) : Math.round(v)) + (unit || "");
+      return "<small>" + (v > 0 ? "+" : "") + t + "</small>";
+    }
+    var seg = function (arr) {
+      return arr.map(function (s) { return s.part + " <b>" + s.kg + "</b>"; }).join(" · ");
+    };
+    var segPct = function (arr) {
+      return arr.map(function (s) { return s.pct + "%"; }).join(" · ");
+    };
+
+    el.innerHTML =
+      "<div class=\"pr-head\"><h3>🧬 몸 구성</h3><span class=\"badge teal\">" + esc(ymd(n.date)) + " 측정</span></div>" +
+      "<div class=\"tgrid\">" +
+        "<div class=\"tcell\"><div class=\"k\">체중</div><div class=\"v\">" + n.weight + "<small>kg</small></div>" + diff(n.weight, p ? p.weight : null, " kg", 1) + "</div>" +
+        "<div class=\"tcell\"><div class=\"k\">골격근량</div><div class=\"v\">" + n.smm + "<small>kg</small></div>" + diff(n.smm, p ? p.smm : null, " kg", 1) + "</div>" +
+        "<div class=\"tcell\"><div class=\"k\">체지방률</div><div class=\"v\">" + n.pbf + "<small>%</small></div>" + diff(n.pbf, p ? p.pbf : null, " %p", 1) + "</div>" +
+      "</div>" +
+      "<div class=\"tgrid\">" +
+        tcell("인바디 점수", n.score + "<small>/100</small>", "") +
+        tcell("내장지방 레벨", n.visceral, "") +
+        tcell("기초대사량", int(n.bmr), "kcal") +
+      "</div>" +
+      "<p class=\"segline\"><b>목표</b> 적정체중 " + n.targetWeight + " kg · 지방조절 " + (n.fatControl > 0 ? "+" : "") + n.fatControl +
+        " kg · 근육조절 " + n.muscleControl.toFixed(1) + " kg · 체지방 " + n.fat + " kg</p>" +
+      "<p class=\"segline\"><b>부위 근육</b> " + seg(b.muscle) + " kg <span class=\"segpct\">(표준 " + segPct(b.muscle) + ")</span></p>" +
+      "<p class=\"segline\"><b>부위 지방</b> " + seg(b.fatseg) + " kg <span class=\"segpct\">(표준 " + segPct(b.fatseg) + ")</span></p>" +
+      "<p class=\"segline\"><b>수분</b> 세포내 " + n.icf + " L · 세포외 " + n.ecf + " L · 세포외수분비 " + n.ecw + " (정상 0.32~0.40) · SMI " + n.smi + " kg/㎡</p>" +
+      "<div class=\"tablewrap\"><table class=\"tbl inbtbl\"><thead><tr><th>측정일</th><th>체중</th><th>골격근량</th><th>체지방률</th></tr></thead><tbody>" +
+        b.history.slice().reverse().map(function (h) {
+          return "<tr><td>" + esc(ymd(h.date)) + (h.date === n.date ? " <b>최근</b>" : "") + "</td><td class=\"num\">" + h.weight +
+            " kg</td><td class=\"num\">" + h.smm + " kg</td><td class=\"num\">" + h.pbf + " %</td></tr>";
+        }).join("") +
+      "</tbody></table></div>" +
+      "<div class=\"coach\"><div class=\"ch\">🧑‍🏫 코치가 전하는 말</div><p>" + esc(b.coach) + "</p></div>" +
+      "<p class=\"source\">인바디 결과지 2장(" + esc(ymd(p ? p.date : n.date)) + " · " + esc(ymd(n.date)) + ")에서 읽은 값 그대로입니다. " +
+        "최근 측정은 <b>" + ages + "개월 전</b>이고, 그 뒤 새 측정은 아직 없습니다. 측정이 올라오면 이 카드에 바로 반영합니다. " +
+        "결과지의 회원번호·개인정보는 넣지 않았습니다.</p>";
+  }
   function lastRecordDay(prefix) {
     var d = 1;
     allRecords().forEach(function (r) { if (r.date.slice(0, 7) === prefix) d = Math.max(d, +r.date.slice(8, 10)); });
@@ -986,6 +1038,7 @@
     renderRaces();
     renderMonthTotal();
     renderWindows();
+    renderInbody();
     renderCharts();
     renderPR();
     renderPaceBars();
