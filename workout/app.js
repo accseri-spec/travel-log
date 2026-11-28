@@ -1018,6 +1018,59 @@
     });
   }
 
+  /* ---------------- 앱 설치(PWA) ----------------
+     크롬·삼성 인터넷은 beforeinstallprompt 이벤트를 주므로 그것을 잡아 두었다가,
+     버튼을 누르면 브라우저 설치 창을 바로 띄웁니다. 피클 앱 안 브라우저처럼
+     설치 창을 지원하지 않는 곳에서는 주소 오른쪽 위 ⋮ 메뉴로 설치하는 방법을 안내합니다. */
+  var deferredInstallPrompt = null;
+
+  function isStandalone() {
+    try {
+      if (window.matchMedia && (window.matchMedia("(display-mode: standalone)").matches ||
+          window.matchMedia("(display-mode: minimal-ui)").matches)) return true;
+    } catch (e) { /* matchMedia 없는 구형 브라우저 */ }
+    return window.navigator.standalone === true;   // iOS 홈 화면 앱
+  }
+  function setInstallState() {
+    var btn = document.getElementById("btnInstall");
+    if (!btn) return;
+    btn.hidden = isStandalone();   // 이미 앱으로 열려 있으면 버튼을 감춥니다
+  }
+  function installGuide() {
+    var addr = location.origin + location.pathname;
+    alert("크롬 또는 삼성 인터넷에서 이 주소를 연 뒤,\n" +
+      "오른쪽 위 ⋮ → '홈 화면에 추가' → '설치'(또는 바로가기 만들기)를 눌러 주세요!\n\n" + addr);
+  }
+  function bindInstall() {
+    var btn = document.getElementById("btnInstall");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      if (isStandalone()) { toast("이미 앱으로 열려 있습니다"); return; }
+      if (!deferredInstallPrompt) { installGuide(); return; }
+      var ev = deferredInstallPrompt;
+      deferredInstallPrompt = null;   // prompt()는 한 번만 부를 수 있어 다음 이벤트를 기다립니다
+      try { ev.prompt(); } catch (e) { installGuide(); return; }
+      if (ev.userChoice && typeof ev.userChoice.then === "function") {
+        ev.userChoice.then(function (choice) {
+          if (choice && choice.outcome === "accepted") toast("앱을 설치하는 중입니다…");
+          setInstallState();
+        })["catch"](function () {});
+      }
+    });
+    setInstallState();
+  }
+  // 설치 창을 띄울 수 있는 상태가 되면(크롬 기준 페이지가 설치 조건을 갖추면) 이벤트가 옵니다.
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();            // 크롬 기본 미니 배너 대신 우리 버튼으로 띄웁니다
+    deferredInstallPrompt = e;
+    setInstallState();
+  });
+  window.addEventListener("appinstalled", function () {
+    deferredInstallPrompt = null;
+    setInstallState();
+    toast("앱이 설치되었습니다. 바탕화면 아이콘으로 열 수 있습니다.");
+  });
+
   /* ---------------- 큰 글씨 · 탭 ---------------- */
   function applyBig() {
     document.documentElement.classList.toggle("big", state.big);
@@ -1074,6 +1127,7 @@
   bindStorage();
   bindBig();
   bindTabs();
+  bindInstall();
 
   window.addEventListener("resize", function () {
     clearTimeout(window.__rt);

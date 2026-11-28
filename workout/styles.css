@@ -59,6 +59,7 @@ b{font-weight:700}
   padding:.42rem .7rem;font-weight:600;cursor:pointer;white-space:nowrap;
 }
 .tool:active{transform:scale(.97)}
+.tool[hidden]{display:none}
 .tool[aria-pressed="true"]{background:#fff;color:var(--deep);border-color:#fff}
 .tabs{display:flex;gap:.3rem;overflow-x:auto;padding:.45rem 0 .25rem;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
