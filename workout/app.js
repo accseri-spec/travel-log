@@ -261,7 +261,7 @@
     var t0 = todayKST(), d0 = parseDate(n.date);
     var days = Math.round((t0 - d0) / 86400000);
     var months = Math.max(0, (t0.getFullYear() - d0.getFullYear()) * 12 + (t0.getMonth() - d0.getMonth()));
-    var ago = days < 60 ? "약 " + Math.max(1, Math.round(days / 7)) + "주 전" : "약 " + months + "개월 전";
+    var ago = days <= 0 ? "오늘" : (days < 7 ? days + "일 전" : (days < 60 ? "약 " + Math.round(days / 7) + "주 전" : "약 " + months + "개월 전"));
     function ymd(s) { var q = s.split("-"); return q[0] + "." + q[1] + "." + q[2]; }
     function n1(v) { return Number(v).toFixed(1); }
     function diff(cur, old, unit, digits) {
