@@ -1105,6 +1105,87 @@
     secs.forEach(function (s) { io.observe(s); });
   }
 
+  /* ---------------- ⑤ 수임 주간 요약 ----------------
+     수임님 기록은 퍼센트·횟수·한줄만 보여줍니다.
+     몸무게 숫자(lb/kg)는 화면·데이터 어디에도 넣지 않습니다. */
+  function shortWeek(w) {
+    if (!w) return "";
+    var p = String(w).split("~");
+    return p.length === 2 ? mmdd(p[0].trim()) + " ~ " + mmdd(p[1].trim()) : String(w);
+  }
+  function numt(n) { return (n == null || n === "" || isNaN(n)) ? "—" : String(Math.round(Number(n) * 100) / 100); }
+  function smc(k, v, unit, barPct, tone, sub) {
+    var bar = "";
+    if (barPct != null && !isNaN(barPct)) {
+      var p = Math.max(0, Math.min(100, Number(barPct) || 0));
+      bar = '<span class="smbar ' + (tone || "") + '"><i style="width:' + p + '%"></i></span>';
+    }
+    return '<div class="smc"><span class="k">' + esc(k) + '</span>' +
+      '<span class="v">' + v + (unit ? '<small>' + unit + '</small>' : '') + '</span>' +
+      bar + (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') + '</div>';
+  }
+  function smline(k, text, tone) {
+    if (!text) return "";
+    return '<p class="smline ' + (tone || "") + '"><span class="k">' + esc(k) + '</span>' + esc(text) + '</p>';
+  }
+  function smPraise(k, text) {
+    if (!text) return "";
+    return '<p class="praise"><span class="k">' + esc(k) + '</span>' + esc(text) + '</p>';
+  }
+  function suimCard(w) {
+    var h = [];
+    var wk = shortWeek(w.week);
+    h.push('<article class="suimw">');
+    h.push('<header class="suimw-head"><span class="suimw-wk">' + esc(wk) + '</span>' +
+      '<span class="suimw-tag">' + esc(w.week ? String(w.week).slice(0, 4) : "") + ' · 주간</span></header>');
+
+    // 수임
+    h.push('<div class="suim-block">');
+    h.push('<h4 class="suim-who"><span class="who suim">수임</span>이번 주 기록</h4>');
+    h.push('<div class="smgrid">');
+    h.push(smc("목표 진행률", numt(w.goalPct), "%", w.goalPct, "suim"));
+    h.push(smc("지난주 대비 평균 체중 변화", numt(w.weightChangePct), "%", null, "suim"));
+    h.push(smc("단백질 달성률 평균", numt(w.proteinPct), "%", w.proteinPct, "suim"));
+    h.push(smc("운동 횟수", numt(w.workoutCount), "회", null, "suim"));
+    h.push(smc("잘한 날 수", numt(w.goodDays), "일", null, "suim"));
+    h.push('</div>');
+    h.push(smline("수임 한줄", w.suimLine, "suim"));
+    h.push(smPraise("아빠 칭찬", w.dadPraise));
+    h.push('</div>');
+
+    // 아빠
+    var min = Number(w.dadMinutes);
+    var minSub = (w.dadMinutes == null || isNaN(min)) ? "" :
+      (min >= 60 ? Math.floor(min / 60) + "시간 " + (Math.round(min) % 60) + "분" : "");
+    var daySub = (w.dadActiveDays != null && w.dadWeekDays != null) ?
+      "운동한 날 " + w.dadActiveDays + "/" + w.dadWeekDays + "일" : "";
+    h.push('<div class="suim-block">');
+    h.push('<h4 class="suim-who"><span class="who dad">아빠</span>같은 주 기록</h4>');
+    h.push('<div class="smgrid">');
+    h.push(smc("아빠 운동 횟수", numt(w.dadWorkoutCount), "회", null, "dad"));
+    h.push(smc("아빠 운동 달성률", numt(w.dadAchievePct), "%", w.dadAchievePct, "dad", daySub));
+    h.push(smc("아빠 총 운동시간", numt(w.dadMinutes), "분", null, "dad", minSub));
+    h.push('</div>');
+    h.push(smline("아빠 한줄", w.dadLine, "dad"));
+    h.push(smPraise("수임 칭찬", w.suimPraise));
+    h.push('</div>');
+    if (w.updated) h.push('<p class="smmeta">' + esc(String(w.updated).replace(/-/g, ".")) + ' 반영</p>');
+    h.push('</article>');
+    return h.join("");
+  }
+  function renderSuim() {
+    var box = document.getElementById("suimList");
+    if (!box) return;
+    var rows = (D.suimWeekly || []).slice().sort(function (a, b) {
+      return (a.week || "") < (b.week || "") ? 1 : -1;
+    });
+    if (!rows.length) {
+      box.innerHTML = '<div class="card empty">아직 시트에 올라온 주간 기록이 없습니다.</div>';
+      return;
+    }
+    box.innerHTML = rows.map(suimCard).join("");
+  }
+
   /* ---------------- 시작 ---------------- */
   function renderAll() {
     renderHeader();
@@ -1116,6 +1197,7 @@
     renderPR();
     renderPaceBars();
     renderRecordsSection();
+    renderSuim();
     updateStorageLine();
   }
 

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0F352E">
 <meta name="description" content="상진의 운동 로그 — 가민 커넥트 수영·러닝·걷기·하이킹·근력 기록, 월별 훈련량과 개인 최고 기록, 코치 코멘트.">
 <title>상진의 운동 로그</title>
-<link rel="stylesheet" href="styles.css?v=20261128g">
+<link rel="stylesheet" href="styles.css?v=20261129a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%8A%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -31,6 +31,7 @@
     <button class="tab" data-target="sec-monthly" type="button">② 월별 훈련량</button>
     <button class="tab" data-target="sec-pr" type="button">③ 개인 최고</button>
     <button class="tab" data-target="sec-records" type="button">④ 날짜별 기록</button>
+    <button class="tab" data-target="sec-suim" type="button">⑤ 수임 주간 요약</button>
   </nav>
 </header>
 
@@ -239,6 +240,14 @@
     </div>
   </section>
 
+  <!-- ⑤ 수임 주간 요약 (몸무게 숫자 없이 퍼센트·횟수·한줄만) -->
+  <section id="sec-suim">
+    <h2 class="sect first">수임 주간 요약</h2>
+    <p class="hint">수임이 보내준 주간 기록입니다. 몸무게 숫자는 적지 않고 <b>퍼센트 · 횟수 · 한줄</b>만 보여줍니다.</p>
+    <div class="stack" id="suimList"></div>
+    <p class="source" id="suimNote">아빠 운동 달성률은 그 주에 실제로 운동한 날 ÷ 7일로 셉니다. 시트에 새 주차가 올라오면 매일 밤 동기화에서 자동으로 따라옵니다.</p>
+  </section>
+
 </main>
 
 <footer class="foot">
@@ -248,8 +257,8 @@
 <div class="tip" id="tip" role="status" aria-live="polite" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js?v=20261128g"></script>
-<script src="app.js?v=20261128g"></script>
+<script src="data.js?v=20261129a"></script>
+<script src="app.js?v=20261129a"></script>
 <script>
 /* 오프라인 사용·앱 설치: 운동 로그 전용 서비스 워커(/workout/sw.js)를 등록합니다. */
 if ('serviceWorker' in navigator) {
