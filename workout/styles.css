@@ -354,7 +354,7 @@ label input,label select,label textarea{margin-top:.2rem;font-weight:600;color:v
 .inbtbl td b{display:inline-block;font-size:.62rem;font-weight:800;color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:0 .3rem;margin-left:.15rem;vertical-align:.05rem}
 .bodycard .coach{margin-top:.6rem}
 
-/* ---------- ⑤ 수임 주간 요약 ---------- */
+/* ---------- ⑤ 우리딸과 함께 ---------- */
 .suimw{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
 .suimw-head{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;padding:.7rem .85rem;background:linear-gradient(160deg,#12463D,#0F352E);color:#fff}
 .suimw-wk{font-weight:800;font-size:1.02rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
