@@ -280,8 +280,8 @@
 
     $("#mapLegend").innerHTML =
       '<span><i style="background:#2F7D6B"></i>다녀온 나라 — 대한민국·호주·싱가포르(2025-08)·미국(2026-03)·대만(2026-06)</span>' +
-      '<span><i style="background:#E9A23B"></i>예정 — 싱가포르 경유(11/19)·헝가리(2027-06)</span>' +
-      '<span><span class="ln"></span>예정 항로 SQ615·SQ8494·QF644·VA485·JQ53</span>' +
+      '<span><i style="background:#E9A23B"></i>경유·예정 — 싱가포르(11/19 경유)·헝가리(2027-06)</span>' +
+      '<span><span class="ln"></span>항로 SQ615·SQ8494·QF644·VA485·JQ53 (2026-11 완료)</span>' +
       '<span><i style="background:#1D5FA8;border-radius:999px"></i>도시 핀</span>';
 
     initMapZoom(wrap);
@@ -598,7 +598,7 @@
   function renderTrips() {
     var t = T.trip;
     $("#trips").innerHTML =
-      '<div class="item"><div class="overline">예정 · 11/19 출발</div><div class="title">' + esc(t.title) + "</div>" +
+      '<div class="item"><div class="overline">다녀옴 · 11/19~28</div><div class="title">' + esc(t.title) + "</div>" +
       '<div class="meta">' + esc(t.period) + "</div><div class=\"meta\">" + esc(t.route) + "</div></div>" +
       '<div class="item"><div class="overline">아카이브 · 기록 미입력</div><div class="title">2026년 10월 호주 수영대회</div>' +
       '<div class="meta">날짜 · 도시 미입력 — 완주 기록과 완주증·메달 사진을 받으면 ④번에 채웁니다</div></div>';
