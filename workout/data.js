@@ -460,7 +460,7 @@ var WORKOUT_DATA = {
       "label": "11/22 ~ 11/28",
       "goalPct": 54,
       "weightChangePct": -0.14,
-      "proteinPct": 90,
+      "proteinPct": 84,
       "workoutCount": 3,
       "goodDays": 7,
       "suimLine": "기록 최저치 갱신, 요가 완료",
@@ -472,7 +472,7 @@ var WORKOUT_DATA = {
       "dadMinutes": 989,
       "dadLine": "호주 여행 마지막 주 — 새벽 수영 2회(2,652m·3,145m), 본다이 러닝 12.33km 포함 10회·16시간 29분!",
       "suimPraise": "",
-      "updated": "2026-11-29"
+      "updated": "2026-11-30"
     }
   ],
   "records": [
