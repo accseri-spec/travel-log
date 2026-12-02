@@ -782,6 +782,10 @@
           return "<figure class=\"rec-photo\"><a href=\"" + esc(p.url) + "\" target=\"_blank\" rel=\"noopener\" title=\"사진 크게 보기\"><img src=\"" + esc(p.url) + "\" alt=\"" + esc(p.caption || "운동 사진") + "\" loading=\"lazy\"></a>" +
             (p.caption ? "<figcaption>" + esc(p.caption) + "</figcaption>" : "") + "</figure>";
         }).join("") + "</div>" : "") +
+        (r.videos && r.videos.length ? "<div class=\"rec-videos\">" + r.videos.map(function (v) {
+          return "<figure class=\"rec-video\"><video controls playsinline preload=\"metadata\" src=\"" + esc(v.url) + "\"></video>" +
+            (v.caption ? "<figcaption>" + esc(v.caption) + "</figcaption>" : "") + "</figure>";
+        }).join("") + "</div>" : "") +
         (r.coach ? "<div class=\"coach\"><div class=\"ch\">🧑‍🏫 코치가 전하는 말</div><p>" + esc(r.coach) + "</p></div>" : "") +
         "<label class=\"lbl\" for=\"memo-" + esc(r.id) + "\">컨디션 메모" +
           "<span class=\"note-saved\" id=\"saved-" + esc(r.id) + "\">저장됨</span></label>" +
