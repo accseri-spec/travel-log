@@ -316,6 +316,13 @@ button.cday:active{transform:scale(.95)}
 .coach{margin:.5rem 0 0;background:#F2F7F5;border-left:4px solid var(--teal);border-radius:10px;padding:.5rem .6rem}
 .coach .ch{display:flex;align-items:center;gap:.3rem;font-size:.74rem;font-weight:800;color:var(--teal);letter-spacing:.01em}
 .coach p{margin:.22rem 0 0;font-size:.9rem;color:#22423A;line-height:1.52}
+/* 운동 사진 */
+.rec-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.5rem;margin:.5rem 0 .2rem}
+.rec-photo{margin:0;background:#F8FBFA;border:1px solid #EDF2F0;border-radius:10px;overflow:hidden}
+.rec-photo a{display:block;overflow:hidden;background:#0F352E}
+.rec-photo img{width:100%;height:auto;max-height:240px;object-fit:cover;display:block;transition:transform .2s ease}
+.rec-photo a:hover img{transform:scale(1.02)}
+.rec-photo figcaption{font-size:.72rem;color:var(--muted);padding:.35rem .45rem;line-height:1.4;background:#F8FBFA}
 /* 날짜 선택 시 잠초 강조 */
 .rec.flash{outline:3px solid var(--amber);outline-offset:2px;box-shadow:0 0 0 6px rgba(233,162,59,.16),var(--shadow)}
 .lbl{display:block;font-size:.72rem;font-weight:800;color:var(--muted);margin:.55rem 0 .2rem;letter-spacing:.02em}

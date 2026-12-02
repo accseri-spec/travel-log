@@ -7,7 +7,7 @@
    - 이 워커는 /workout/ 범위만 다룹니다. 여행 로그(사이트 최상위 sw.js)의 캐시는 건드리지 않습니다.
    - 메모·직접 입력 기록·백업 데이터는 브라우저 localStorage 에 있으므로 오프라인에서도 그대로 동작합니다. */
 
-const CACHE_NAME = 'workout-log-v1-2026-12-02b';
+const CACHE_NAME = 'workout-log-v1-2026-12-02c';
 const CACHE_PREFIX = 'workout-log-';
 const OFFLINE_URL = './index.html';
 
