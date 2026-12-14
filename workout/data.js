@@ -365,20 +365,146 @@ var WORKOUT_DATA = {
       "ecw": 0.386
     },
     "history": [
-      {"date": "2018-02-21", "weight": 74.0, "smm": 34.1, "fat": null, "pbf": 18.7, "ecw": null, "bmi": null, "visceral": null},
-      {"date": "2025-10-24", "weight": 77.7, "smm": 33.4, "fat": null, "pbf": 23.2, "ecw": 0.382, "bmi": null, "visceral": null},
-      {"date": "2025-11-25", "weight": 79.7, "smm": 34.9, "fat": null, "pbf": 21.6, "ecw": 0.385, "bmi": null, "visceral": null},
-      {"date": "2025-12-29", "weight": 78.0, "smm": 34.3, "fat": 16.9, "pbf": 21.6, "ecw": 0.381, "bmi": 24.9, "visceral": 7},
-      {"date": "2026-01-24", "weight": 78.3, "smm": 33.7, "fat": 18.3, "pbf": 23.4, "ecw": 0.38, "bmi": 25.3, "visceral": 7},
-      {"date": "2026-02-22", "weight": 78.2, "smm": 33.9, "fat": 17.8, "pbf": 22.7, "ecw": 0.381, "bmi": 25.2, "visceral": 7},
-      {"date": "2026-04-22", "weight": 78.8, "smm": 33.3, "fat": 19.7, "pbf": 25.0, "ecw": 0.378, "bmi": 25.4, "visceral": 8},
-      {"date": "2026-05-25", "weight": 78.3, "smm": 33.3, "fat": 19.4, "pbf": 24.7, "ecw": 0.374, "bmi": 25.3, "visceral": 7},
-      {"date": "2026-05-31", "weight": 78.8, "smm": 33.6, "fat": 19.1, "pbf": 24.2, "ecw": 0.379, "bmi": 25.4, "visceral": 7},
-      {"date": "2026-07-27", "weight": 78.5, "smm": 33.9, "fat": 18.0, "pbf": 23.0, "ecw": 0.381, "bmi": 25.3, "visceral": 7},
-      {"date": "2026-08-20", "weight": 77.3, "smm": 33.9, "fat": 16.9, "pbf": 21.8, "ecw": 0.382, "bmi": 25.0, "visceral": 7},
-      {"date": "2026-09-08", "weight": 78.7, "smm": 33.9, "fat": 18.3, "pbf": 23.3, "ecw": 0.379, "bmi": 25.4, "visceral": 7},
-      {"date": "2026-10-04", "weight": 79.3, "smm": 34.4, "fat": 17.6, "pbf": 22.2, "ecw": 0.386, "bmi": 25.6, "visceral": 7},
-      {"date": "2026-11-29", "weight": 79.8, "smm": 33.6, "fat": 19.6, "pbf": 24.6, "ecw": 0.384, "bmi": 25.8, "visceral": 8}
+      {
+        "date": "2018-02-21",
+        "weight": 74.0,
+        "smm": 34.1,
+        "fat": null,
+        "pbf": 18.7,
+        "ecw": null,
+        "bmi": null,
+        "visceral": null
+      },
+      {
+        "date": "2025-10-24",
+        "weight": 77.7,
+        "smm": 33.4,
+        "fat": null,
+        "pbf": 23.2,
+        "ecw": 0.382,
+        "bmi": null,
+        "visceral": null
+      },
+      {
+        "date": "2025-11-25",
+        "weight": 79.7,
+        "smm": 34.9,
+        "fat": null,
+        "pbf": 21.6,
+        "ecw": 0.385,
+        "bmi": null,
+        "visceral": null
+      },
+      {
+        "date": "2025-12-29",
+        "weight": 78.0,
+        "smm": 34.3,
+        "fat": 16.9,
+        "pbf": 21.6,
+        "ecw": 0.381,
+        "bmi": 24.9,
+        "visceral": 7
+      },
+      {
+        "date": "2026-01-24",
+        "weight": 78.3,
+        "smm": 33.7,
+        "fat": 18.3,
+        "pbf": 23.4,
+        "ecw": 0.38,
+        "bmi": 25.3,
+        "visceral": 7
+      },
+      {
+        "date": "2026-02-22",
+        "weight": 78.2,
+        "smm": 33.9,
+        "fat": 17.8,
+        "pbf": 22.7,
+        "ecw": 0.381,
+        "bmi": 25.2,
+        "visceral": 7
+      },
+      {
+        "date": "2026-04-22",
+        "weight": 78.8,
+        "smm": 33.3,
+        "fat": 19.7,
+        "pbf": 25.0,
+        "ecw": 0.378,
+        "bmi": 25.4,
+        "visceral": 8
+      },
+      {
+        "date": "2026-05-25",
+        "weight": 78.3,
+        "smm": 33.3,
+        "fat": 19.4,
+        "pbf": 24.7,
+        "ecw": 0.374,
+        "bmi": 25.3,
+        "visceral": 7
+      },
+      {
+        "date": "2026-05-31",
+        "weight": 78.8,
+        "smm": 33.6,
+        "fat": 19.1,
+        "pbf": 24.2,
+        "ecw": 0.379,
+        "bmi": 25.4,
+        "visceral": 7
+      },
+      {
+        "date": "2026-07-27",
+        "weight": 78.5,
+        "smm": 33.9,
+        "fat": 18.0,
+        "pbf": 23.0,
+        "ecw": 0.381,
+        "bmi": 25.3,
+        "visceral": 7
+      },
+      {
+        "date": "2026-08-20",
+        "weight": 77.3,
+        "smm": 33.9,
+        "fat": 16.9,
+        "pbf": 21.8,
+        "ecw": 0.382,
+        "bmi": 25.0,
+        "visceral": 7
+      },
+      {
+        "date": "2026-09-08",
+        "weight": 78.7,
+        "smm": 33.9,
+        "fat": 18.3,
+        "pbf": 23.3,
+        "ecw": 0.379,
+        "bmi": 25.4,
+        "visceral": 7
+      },
+      {
+        "date": "2026-10-04",
+        "weight": 79.3,
+        "smm": 34.4,
+        "fat": 17.6,
+        "pbf": 22.2,
+        "ecw": 0.386,
+        "bmi": 25.6,
+        "visceral": 7
+      },
+      {
+        "date": "2026-11-29",
+        "weight": 79.8,
+        "smm": 33.6,
+        "fat": 19.6,
+        "pbf": 24.6,
+        "ecw": 0.384,
+        "bmi": 25.8,
+        "visceral": 8
+      }
     ],
     "detail": {
       "date": "2026-11-29",
@@ -516,6 +642,25 @@ var WORKOUT_DATA = {
       "dadLine": "귀국 뒤 첫 주 — 12/2 풀 수영 1,475 m + 저녁 러닝 6.23 km(5K 30:57 · 러닝 12주 기록 3개 갱신), 12/3 혼영 525 m, 12/4 논스톱 2,000 m까지 4회 · 2시간 55분",
       "suimPraise": "",
       "updated": "2026-12-07"
+    },
+    {
+      "week": "2026-12-06~2026-12-12",
+      "label": "12/6 ~ 12/12",
+      "goalPct": 70,
+      "weightChangePct": -1.02,
+      "proteinPct": 89,
+      "workoutCount": 6,
+      "goodDays": 6,
+      "suimLine": "평균 하락세 유지, 단백질은 후반 흔들림",
+      "dadPraise": "",
+      "dadWorkoutCount": 6,
+      "dadAchievePct": 86,
+      "dadActiveDays": 6,
+      "dadWeekDays": 7,
+      "dadMinutes": 382,
+      "dadLine": "12/6 양정 자수 5,150 m와 부국체 수영 3회(1,125·1,650·1,600 m), 걷기 2회(3.63 km)까지 총 6회 · 6시간 22분!",
+      "suimPraise": "",
+      "updated": "2026-12-14"
     }
   ],
   "records": [
