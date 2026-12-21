@@ -661,6 +661,25 @@ var WORKOUT_DATA = {
       "dadLine": "12/6 양정 자수 5,150 m와 부국체 수영 3회(1,125·1,650·1,600 m), 걷기 2회(3.63 km)까지 총 6회 · 6시간 22분!",
       "suimPraise": "",
       "updated": "2026-12-14"
+    },
+    {
+      "week": "2026-12-13~2026-12-19",
+      "label": "12/13 ~ 12/19",
+      "goalPct": 62,
+      "weightChangePct": 0.16,
+      "proteinPct": 104,
+      "workoutCount": 0,
+      "goodDays": 5,
+      "suimLine": "아픈 날·시험 겹친 주, 기록은 지켰으나 운동은 비었음",
+      "dadPraise": "",
+      "dadWorkoutCount": 7,
+      "dadAchievePct": 71,
+      "dadActiveDays": 5,
+      "dadWeekDays": 7,
+      "dadMinutes": 344,
+      "dadLine": "12/13 양정 자수 3,200 m와 수영 4회(1,475·1,625·1,675·1,125 m), 12/18 러닝 7.81 km·걷기 1.46 km까지 총 7회 · 5시간 44분!",
+      "suimPraise": "",
+      "updated": "2026-12-21"
     }
   ],
   "records": [
