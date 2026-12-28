@@ -680,6 +680,25 @@ var WORKOUT_DATA = {
       "dadLine": "12/13 양정 자수 3,200 m와 수영 4회(1,475·1,625·1,675·1,125 m), 12/18 러닝 7.81 km·걷기 1.46 km까지 총 7회 · 5시간 44분!",
       "suimPraise": "",
       "updated": "2026-12-21"
+    },
+    {
+      "week": "2026-12-20~2026-12-26",
+      "label": "12/20 ~ 12/26",
+      "goalPct": 64,
+      "weightChangePct": -0.09,
+      "proteinPct": 92,
+      "workoutCount": 0,
+      "goodDays": 7,
+      "suimLine": "생리 주간에도 평균은 소폭 하락, 단백질은 대체로 지켰으나 운동은 비었음",
+      "dadPraise": "",
+      "dadWorkoutCount": 1,
+      "dadAchievePct": 14,
+      "dadActiveDays": 1,
+      "dadWeekDays": 7,
+      "dadMinutes": 50,
+      "dadLine": "12/22 풀 수영 1,700 m(49:57) 총 1회 · 50분!",
+      "suimPraise": "",
+      "updated": "2026-12-28"
     }
   ],
   "records": [
