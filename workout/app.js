@@ -251,6 +251,32 @@
       "</div>" +
       "<p class=\"tn\">" + typeBreakdown(t, { showMulti: true }) + "</p>";
   }
+  /* 2026 운동 결산 — 해별 합계. 숫자는 data.js 의 yearSummary 에서 읽고, 여기서는 표·한 줄로만 그립니다. */
+  function renderYearSummary() {
+    var el = document.getElementById("yearSummaryCard");
+    if (!el) return;
+    var y = D.yearSummary;
+    if (!y || !y.rows) { el.innerHTML = "<p class=\"empty\">아직 연간 결산이 없습니다.</p>"; return; }
+    function h1(n) { return (Math.round(Number(n) * 10) / 10).toFixed(1); }
+    var body = y.rows.map(function (r) {
+      return "<tr><td>" + (r.icon ? r.icon + " " : "") + esc(r.name) + "</td>" +
+        "<td class=\"num\">" + int(r.count) + "</td>" +
+        "<td class=\"num\">" + (r.km == null ? "—" : h1(r.km) + " km") + "</td>" +
+        "<td class=\"num\">" + (r.hours == null ? "—" : h1(r.hours) + "시간") + "</td></tr>";
+    }).join("");
+    el.innerHTML =
+      "<div class=\"totalhead\"><span>" + esc(y.from) + " ~ " + esc(y.to) + "</span><em>가민 기록 · 활동한 날 " + int(y.activeDays) + "일</em></div>" +
+      "<div class=\"tablewrap\"><table class=\"tbl inbtbl\"><thead><tr><th>종목</th><th>횟수</th><th>거리</th><th>시간</th></tr></thead><tbody>" +
+        body +
+        "<tr><td><strong>합계</strong></td><td class=\"num\"><strong>" + int(y.totalCount) + "</strong></td><td class=\"num\"></td><td class=\"num\"><strong>" + h1(y.totalHours) + "시간</strong></td></tr>" +
+      "</tbody></table></div>" +
+      (y.highlights || []).map(function (h) {
+        return "<p class=\"segline\"><b>" + esc(h.label) + "</b> " + esc(h.text) + "</p>";
+      }).join("") +
+      (y.kcal != null ? "<p class=\"segline\"><b>소모 칼로리</b> " + int(y.kcal) + " kcal</p>" : "") +
+      (y.note ? "<p class=\"source\">" + esc(y.note) + "</p>" : "");
+  }
+
   /* 몸 구성(인바디) — 결과지·앱 캡처에서 읽은 값만. 최신 측정과 연중 추이를 함께 보여 줍니다. */
   function renderInbody() {
     var el = document.getElementById("inbodyCard");
@@ -1200,6 +1226,7 @@
     renderRaces();
     renderMonthTotal();
     renderWindows();
+    renderYearSummary();
     renderInbody();
     renderCharts();
     renderPR();
