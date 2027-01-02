@@ -63,14 +63,67 @@
       <p class="source">지도: Natural Earth 110m 국가 경계(퍼블릭 도메인) · Robinson 도법 · 태평양 중심. 싱가포르는 세계 지도 축척에서 보이지 않아 점과 확대 원으로 표시합니다.</p>
     </div>
 
-    <h2 class="sect">2025~2026 발자취 영상</h2>
-    <div class="card">
-      <video controls playsinline preload="metadata" poster="media/2025-2026-travel-footprint-poster.png" style="width:100%;max-width:440px;display:block;margin:0 auto;border-radius:12px;background:#0a1826;">
-        <source src="media/2025-2026-travel-footprint.mp4" type="video/mp4">
+    <h2 class="sect">연도별 발자취 영상</h2>
+    <div class="card" id="footprintCard">
+      <style>
+        #footprintCard .fp-tabs{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;margin:.1rem 0 .75rem}
+        #footprintCard .fp-tab{border:1px solid var(--line);background:var(--bg);color:var(--deep);border-radius:999px;padding:.42rem .85rem;font-weight:700;font-size:.85rem;line-height:1.2;cursor:pointer}
+        #footprintCard .fp-tab.is-active{background:var(--deep);border-color:var(--deep);color:#fff}
+        #footprintCard .fp-tab:active{transform:scale(.97)}
+        #footprintCard .fp-save{text-align:center;margin:.35rem 0 0}
+        #footprintCard .fp-save a{color:var(--teal);font-weight:700;text-decoration:none;font-size:.8rem}
+      </style>
+      <div class="fp-tabs" role="tablist" aria-label="연도별 발자취 영상 선택">
+        <button type="button" class="fp-tab is-active" role="tab" aria-selected="true" data-fp="all">전체 (2025~2026)</button>
+        <button type="button" class="fp-tab" role="tab" aria-selected="false" data-fp="2026">2026년</button>
+        <button type="button" class="fp-tab" role="tab" aria-selected="false" data-fp="2025">2025년</button>
+      </div>
+      <video id="fpVideo" controls playsinline preload="metadata" poster="media/2025-2026-travel-footprint-poster.png" style="width:100%;max-width:440px;display:block;margin:0 auto;border-radius:12px;background:#0a1826;">
+        <source id="fpSource" src="media/2025-2026-travel-footprint.mp4" type="video/mp4">
       </video>
-      <p class="hint" style="margin:.7rem .2rem .2rem;">2025~2026년 5개국 32구간, 추정 누적 약 61,754 km (직선 비행 + 도로 추정). 2025.8 싱가포르(보라) · 2026.3 미국(민트) · 2026.6 대만(코랄) · 2026.7 울산(초록) · 2026.11 호주(골드).</p>
-      <p class="source" style="text-align:center;margin-top:.35rem;"><a href="media/2025-2026-travel-footprint.mp4" download style="color:var(--teal);font-weight:700;text-decoration:none;">영상 저장 (MP4)</a></p>
+      <p class="hint" id="fpCaption" style="margin:.7rem .2rem .2rem;">2025~2026년 5개국 32구간 · 추정 누적 약 61,754 km (25.8 싱가포르 보라 · 26.3 미국 민트 · 26.6 대만 코랄 · 26.7 울산 초록 · 26.11 호주 골드)</p>
+      <p class="source fp-save"><a id="fpSave" href="media/2025-2026-travel-footprint.mp4" download="2025-2026-travel-footprint.mp4">영상 저장 (MP4)</a></p>
     </div>
+    <script>
+    (function () {
+      var DATA = {
+        'all':  { src: 'media/2025-2026-travel-footprint.mp4', poster: 'media/2025-2026-travel-footprint-poster.png', file: '2025-2026-travel-footprint.mp4',
+                  caption: '2025~2026년 5개국 32구간 · 추정 누적 약 61,754 km (25.8 싱가포르 보라 · 26.3 미국 민트 · 26.6 대만 코랄 · 26.7 울산 초록 · 26.11 호주 골드)' },
+        '2026': { src: 'media/2026-travel-footprint.mp4', poster: 'media/2026-travel-footprint-poster.png', file: '2026-travel-footprint.mp4',
+                  caption: '2026년 5개국 30구간 · 추정 누적 약 52,618 km (3월 미국 · 6월 대만 오션맨 10km · 7월 울산 · 11월 호주)' },
+        '2025': { src: 'media/2025-travel-footprint.mp4', poster: 'media/2025-travel-footprint-poster.png', file: '2025-travel-footprint.mp4',
+                  caption: '2025년 싱가포르 세계마스터즈 2구간 · 추정 누적 약 9,136 km (8월 부산↔싱가포르)' }
+      };
+      var card = document.getElementById('footprintCard');
+      if (!card) return;
+      var video = document.getElementById('fpVideo');
+      var source = document.getElementById('fpSource');
+      var caption = document.getElementById('fpCaption');
+      var save = document.getElementById('fpSave');
+      var tabs = card.querySelectorAll('.fp-tab');
+      Array.prototype.forEach.call(tabs, function (btn) {
+        btn.addEventListener('click', function () {
+          var d = DATA[btn.getAttribute('data-fp')];
+          if (!d) return;
+          Array.prototype.forEach.call(document.querySelectorAll('video'), function (v) {
+            if (v !== video) { try { v.pause(); } catch (e) {} }
+          });
+          try { video.pause(); } catch (e) {}
+          Array.prototype.forEach.call(tabs, function (b) {
+            var on = b === btn;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          video.setAttribute('poster', d.poster);
+          source.setAttribute('src', d.src);
+          video.load();
+          caption.textContent = d.caption;
+          save.setAttribute('href', d.src);
+          save.setAttribute('download', d.file);
+        });
+      });
+    })();
+    </script>
 
     <h2 class="sect">한눈에 보는 기록</h2>
     <div class="statgrid" id="stats"></div>
